@@ -4,28 +4,7 @@ Welcome to the Beebee-Ate wiki!
 ![image](https://github.com/JaneShine/Beebee-Ate/assets/40978299/0d6390c5-760c-45f3-82a5-2efe241dea79)
 
 
-# 数据
-在`datahub`中添加可能的数据源脚本与函数，内置`datamanager`与功能函数`set_data_all_at_once`对tushare数据的下载与使用进行支持。
-# Data
-In `datahub`, add possible data source scripts and functions to support downloading and using data from Tushare. This can be achieved through the built-in `datamanager`and the function `set_data_all_at_once` for Tushare data download and usage.
 
-## 如何定义一个数据源
-假设需要定义一个期权的交易所相关数据`Exchange`：
-
-  * 定义`class Exchange(Arkanis)`，继承`Arkanis`数据基类；
-  * 定义具体数据处理函数，并使用`Tatooine().accept(xxx)`存储数据结果到`Tatooine`对象中。
-
-## How to define a data source
-Assuming you need to define an exchange-related data source for options trading:
-
-  * Define the `class Exchange(Arkanis)`, inheriting from the `Arkanis` data base class.
-  * Define specific data processing functions and use the `Tatooine().accept(xxx)` method to store the data results into the `Tatooine` object.
-
-## 如何使用一个数据源
-还是上述`Exchange`数据的例子，在项目中调用已经被定义的数据源的方法是`Exchange().get_data(funcs).data`
-
-## How to use a defined data source
-In the aforementioned example of the `Exchange` data source, to call the already defined methods of the data source in the project, you would use the following syntax: `Exchange().get_data(funcs).data`.
 
 # 算法
 算法模块`algo`支持`Tatooine`对象或其他类型数据的输入，新增算法需要使用`@skywalker`装饰器以确保算法结果被输出为符合项目规范的形式。对于已经内置在项目中的算法，其正确的调用方式为: `Arkanis().force(func)`。譬如，以`calc_vanilla_option`为例，该算法使用Black-Scholes公式对香草期权进行定价。
